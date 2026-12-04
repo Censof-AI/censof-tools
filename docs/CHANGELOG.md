@@ -176,6 +176,27 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.81.8 - 4 Dec 2026
+
+**Results take less of Claude's context.** Measured over the last 37 sessions, a third of
+everything the tools sent back was the knowledge-base check before a write, repeated, and a
+publish could return a log of up to 1 MB. Replayed through this version, the same results are 43%
+smaller (counted in characters). Nothing a write is allowed to do has changed.
+
+- The knowledge-base check before a write is sent in full the first time in a session for a
+  query, and short after that: the top titles, the counts, and when the full one was sent. It is
+  always sent in full when it blocks the write or when the knowledge base's answer changed, and
+  again after 30 minutes. The same goes for the "not verified" guidance after a write that nothing
+  confirmed.
+- `publish_status` returns a digest of a long publish log: every error, the distinct warnings and
+  the last lines. The whole log is saved to a file.
+- A read over 24,000 characters is saved to a file in a `results` folder beside your connections
+  file, kept for 7 days, and comes back as a preview with the file's path. Claude can open the
+  file, or use `read_saved_result` where local files are out of reach. A narrower read (a filter,
+  fewer columns or rows) still comes back in full. Setting `GRP_MCP_RESULT_FILE_OVER=0` for the
+  server turns this off.
+- Results are sent as compact JSON instead of indented.
+
 ### Both Acumatica plugins at 0.81.7 - 4 Dec 2026
 
 **A refused write is reported as refused.** A review of the code and of a week of real sessions found
