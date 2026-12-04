@@ -176,6 +176,27 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.81.6 - 4 Dec 2026
+
+**ARM financial statements render without a browser.** Reports built from row and column sets (Report
+Definitions, CS206000), such as a balance sheet, used to fail in `download_classic_report`, so the only
+way to see one was to open it in a browser. They now render to PDF or Excel. Give the screen ID; the
+report's own code is taken from its menu entry, which is what the report is opened by. Pass the
+ledger and period as `[{"set": "Ledger", "to": "..."}, {"set": "FinancialPeriod", "to": "01-2026"}]`.
+Three mistakes that used to produce a wrong report with no error are now refused with the reason: no
+ledger (every figure showed 0.00), a period not written as MM-YYYY (the report kept its default
+period), and a parameter the report does not have. The report's own heading in the result shows which
+period was printed.
+
+**A popup's fields are checked before anything is typed.** `ui_dialog_write` accepted field names the
+popup does not have, saved, and answered ok, while nothing was set. This happened with the screen's
+names for a popup's fields, which can differ from the popup's own. It now refuses such a name before
+typing anything, closes the popup, and names the field you probably meant.
+
+**A misspelt table field gets its real name.** When `run_dac_odata` is given a field the table does
+not have, the hint now names the table's closest fields (`Workspaces` -> `WorkspaceNames`) instead of
+suggesting the wrong table.
+
 ### Both Acumatica plugins at 0.81.5 - 17 Nov 2026
 
 **The classic page tools open a page only on your profile's own site.** Every `aspx_*` tool can be
