@@ -176,6 +176,26 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.81.7 - 4 Dec 2026
+
+**A refused write is reported as refused.** A review of the code and of a week of real sessions found
+writes the tools reported as done when they were not. A Delete that Acumatica refused without an error
+read `verified`; it is now proven by checking that the record is gone. A Modern UI save refused because
+another person or process was saving the same record was sent again on an empty session and reported
+as saved; it now stops with the site's message and nothing kept, so you run it again. A save on a
+classic page that crashed or was refused no longer says `committed: true`. A value that simply cannot be
+compared, such as a dropdown's code against its stored number, is no longer called rejected.
+
+**A path with `..` cannot leave your site.** A page address or request such as `<your site>/../OtherApp`
+got past the check that keeps your signed-in session and token on your own site. It is refused now.
+
+**Fewer stuck API seats.** Sessions the tools drop are logged out first, a logout the site does not
+answer is retried and reported instead of being called cleared, and `release_sessions` for one profile
+now frees all of that profile's sessions.
+
+**Errors say what happened.** When a site drops the connection mid-reply, the tool now says so, instead
+of the bare "Error executing tool".
+
 ### Both Acumatica plugins at 0.81.6 - 4 Dec 2026
 
 **ARM financial statements render without a browser.** Reports built from row and column sets (Report
