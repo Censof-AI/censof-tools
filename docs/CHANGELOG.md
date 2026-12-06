@@ -176,6 +176,24 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.81.9 - 6 Dec 2026
+
+**A generic inquiry can be published to the UI on a site running the classic UI.** Publish to
+the UI opens a panel with fields (site map title, workspace, category, screen ID, access rights).
+The classic page tools did not recognise a panel: they reported that no dialog had opened, so
+the agent could not finish the publish. Now:
+
+- `aspx_screen_action` shows the panel's fields and their defaults when the action opens one.
+- `panel_fields` with `answer="ok"` fill the panel and confirm it the way the page does. A screen
+  ID is written the way its box expects (`GI990088` used to be cut to `GI9088` without an
+  error), every value is read back before confirming, and anything refused closes the panel
+  with nothing run. `answer="ok"` alone publishes with the panel's defaults.
+- For Publish to the UI it also refuses what the panel would accept without an error: a
+  workspace or category that does not exist, and a new screen ID for an inquiry that is already
+  published (it would keep the old one). The result is checked in the site map.
+- Asking Claude to "publish a GI to the menu" now finds this route instead of the tool that
+  publishes customization projects.
+
 ### Both Acumatica plugins at 0.81.8 - 4 Dec 2026
 
 **Results take less of Claude's context.** Measured over the last 37 sessions, a third of
