@@ -71,7 +71,7 @@ The server reads its instances from `connections.json`. Create it with the same
 config page Windows users get:
 
 ```bash
-uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.81.9/grp_mcp_plugin-0.81.9-py3-none-any.whl" grp-mcp-setup
+uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.81.10/grp_mcp_plugin-0.81.10-py3-none-any.whl" python -m grp_mcp.setup_ui
 ```
 
 A browser tab opens on `http://127.0.0.1:8765`. Add your instance, click **Save
@@ -177,7 +177,7 @@ config file lands — `%USERPROFILE%\grp-mcp\connections.json` on Windows,
 | --- | --- | --- |
 | How it starts | bundled `grp-mcp.exe` | `uvx` fetches the wheel: from PyPI up to rc39, from a GitHub release since rc40 |
 | Extra prerequisite | none | `uv` |
-| Config page | `grp-mcp.exe --setup` | `uvx --from "grp-mcp-plugin @ <release link>" grp-mcp-setup` |
+| Config page | `grp-mcp.exe --setup` | `uvx --from "grp-mcp-plugin @ <release link>" python -m grp_mcp.setup_ui` |
 | `find_tool` | unavailable — built without `fastembed` | works |
 | Repo cost per release | 23 MB, re-downloaded on every update | none |
 | Every launch | ~1.6 s, steady | ~1.2 s median, more variable |

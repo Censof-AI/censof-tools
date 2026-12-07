@@ -176,6 +176,16 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.81.10 - 7 Dec 2026
+
+**grp-mcp starts on a PC where Smart App Control blocks it.** On Windows, Claude
+reported "Connection closed" and Reconnect failed at once, because Smart App Control
+blocked `grp-mcp.exe`, a small unsigned launcher that `uv` creates. The plugin now
+starts the server with `python -m grp_mcp.cli`, so that launcher is never run.
+`Edit-Connections.cmd` and the commands in the docs start the config page the same
+way, with `python -m grp_mcp.setup_ui`. No tool changed: the server code is the same as
+0.81.9. See TROUBLESHOOTING.md if it still fails.
+
 ### Both Acumatica plugins at 0.81.9 - 6 Dec 2026
 
 **A generic inquiry can be published to the UI on a site running the classic UI.** Publish to

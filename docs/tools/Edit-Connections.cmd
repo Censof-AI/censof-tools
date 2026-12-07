@@ -202,7 +202,7 @@ set "OTHER="
 if /i not "%CFG%"=="%PLAIN%" if exist "%PLAIN%" set "OTHER=%PLAIN%"
 
 if "%MODE%"=="uvx" (
-  echo   Using   : uvx --from "!PIN!" grp-mcp-setup
+  echo   Using   : uvx --from "!PIN!" python -m grp_mcp.setup_ui
 ) else (
   echo   Using   : !EXE!
 )
@@ -247,7 +247,7 @@ echo   Add your instance, click Save, then CLOSE THIS WINDOW and restart Claude.
 echo.
 
 if "%MODE%"=="uvx" (
-  uvx --from "!PIN!" grp-mcp-setup
+  uvx --from "!PIN!" python -m grp_mcp.setup_ui
 ) else if "%MODE%"=="standalone" (
   "!EXE!"
 ) else (

@@ -88,10 +88,10 @@ update to rc40 or later, run the plugin's own command by hand to see the real
 error, which Claude does not show you:
 
 ```powershell
-uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.81.9/grp_mcp_plugin-0.81.9-py3-none-any.whl" grp-mcp
+uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.81.10/grp_mcp_plugin-0.81.10-py3-none-any.whl" python -m grp_mcp.cli
 ```
 
-That is 0.81.9's line. For another version, copy the `grp-mcp-plugin @ ...` line
+That is 0.81.10's line. For another version, copy the `grp-mcp-plugin @ ...` line
 out of the plugin's `.mcp.json`. The first start after an update downloads that
 file from GitHub and the libraries the server uses from PyPI, so both have to be
 reachable from your PC. *A restart does not always retry*, further down, applies
@@ -185,12 +185,12 @@ The fix, which worked on 30 Oct 2026 with 0.81.0:
    ```
 3. Open a **new** PowerShell window and rebuild the server on the signed Python:
    ```powershell
-   $w = 'grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.81.9/grp_mcp_plugin-0.81.9-py3-none-any.whl'
+   $w = 'grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.81.10/grp_mcp_plugin-0.81.10-py3-none-any.whl'
    ```
    ```powershell
    uvx --reinstall --from $w python -c "import grp_mcp.server, grp_mcp; print('ok', grp_mcp.__version__)"
    ```
-   **Expect:** `ok 0.81.9`. For another version, copy the `grp-mcp-plugin @ ...`
+   **Expect:** `ok 0.81.10`. For another version, copy the `grp-mcp-plugin @ ...`
    text from the plugin's `.mcp.json`. If you pass these lines on through Teams or
    another chat app, check that the quote after `.whl` survived: chat apps turn
    it into `%22`, and PowerShell then waits at `>>` for a quote that never comes.
@@ -198,8 +198,25 @@ The fix, which worked on 30 Oct 2026 with 0.81.0:
    *A restart does not always retry* above.
 
 Do not turn Smart App Control off: Windows cannot turn it back on without a
-reinstall. The small `grp-mcp.exe` that `uv` creates to start the server is
-unsigned too, but it was not blocked on the PC where this was fixed.
+reinstall.
+
+### The connection closes and Windows has blocked `grp-mcp.exe`: Smart App Control
+
+**Windows only, plugin 0.81.9 or older.** Reconnect fails at once
+with "Connection closed". Starting the server by hand prints *"An Application
+Control policy has blocked this file"*, and the CodeIntegrity log (see above) has
+an event for `grp-mcp.exe` under `uv\cache\archive-v0\...\Scripts\`.
+
+That `grp-mcp.exe` is a small launcher `uv` writes when it installs the server.
+It has no signature, so Smart App Control can refuse it even when Python itself
+is allowed. It was not blocked on the PC where the `python.exe` case above was
+fixed, but it was on another on 7 Dec 2026.
+
+The plugin no longer uses it: `.mcp.json` now ends in `python -m grp_mcp.cli`, so
+`uvx` starts the server through Python and the launcher is never run. Update the
+plugin and restart Claude. The config page is started the same way
+(`python -m grp_mcp.setup_ui` instead of `grp-mcp-setup.exe`). If Python is also
+blocked, follow the section above as well.
 
 ### The first tool call takes about five seconds
 
