@@ -1,7 +1,7 @@
 {
   "name": "grp-mcp-mac",
-  "description": "Superseded by the grp-mcp plugin, which is cross-platform as of 0.81.0-rc15 and identical to this one; this stays published so existing macOS and Linux installs keep updating. It existed because grp-mcp used to bundle a Windows .exe that a Mac could not execute; both now run the same code through uvx, so the split has no purpose left. Install ONE of the two, never both - they register the same server name. Needs uv: 'brew install uv'. Run the grp-mcp-setup command in this plugin's README once to create your connections file; the server then finds it with no environment variable set. LATEST (0.83.0): identical to grp-mcp. set_screen_access gives roles access to a screen and reads the rights back, never lowering a role; Modern UI screen-action results are less than half the size. Full history in docs/CHANGELOG.md.",
-  "version": "0.83.0",
+  "description": "Superseded by the grp-mcp plugin, which is cross-platform as of 0.81.0-rc15 and identical to this one; this stays published so existing macOS and Linux installs keep updating. It existed because grp-mcp used to bundle a Windows .exe that a Mac could not execute; both now run the same code through uvx, so the split has no purpose left. Install ONE of the two, never both - they register the same server name. Needs uv: 'brew install uv'. Run the grp-mcp-setup command in this plugin's README once to create your connections file; the server then finds it with no environment variable set. LATEST (0.83.1): identical to grp-mcp. Writes on sites without DAC-based OData are proven where a field name repeats on the screen, and four error messages name the real cause. 0.83.0 added set_screen_access. Full history in docs/CHANGELOG.md.",
+  "version": "0.83.1",
   "author": {
     "name": "Censof OPEX",
     "email": "arvindh@censof.com"

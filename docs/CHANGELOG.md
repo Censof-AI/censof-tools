@@ -176,6 +176,19 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.83.1 - 8 Dec 2026
+
+**Writes are proven on more screens of sites without DAC-based OData.** On such a site a write is
+checked by reading the record back through the classic screen. A field whose name appears in
+several parts of a screen, such as a time card's Status, used to be skipped, so a write that had
+landed was reported as not verified. It is now read from the part of the screen the write set.
+
+**Clearer errors.** On a site without DAC-based OData the message now says so first, instead of
+suggesting a wrong tenant. Setting a screen's access rights tells a failed sign-in apart from a
+missing interface. A connection whose site is no longer there now says to check the site address
+(base_url) rather than the password. And a screen without the Modern UI description no longer
+suggests retrying.
+
 ### Both Acumatica plugins at 0.83.0 - 8 Dec 2026
 
 **Give roles access to a screen in one request.** Ask Claude to "give every role access to the new
