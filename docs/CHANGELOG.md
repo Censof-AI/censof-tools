@@ -176,6 +176,19 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.83.0 - 8 Dec 2026
+
+**Give roles access to a screen in one request.** Ask Claude to "give every role access to the new
+screen", or to give a named role a level on a screen. `set_screen_access` sets Access Rights by
+Screen (SM201020) and reads the stored rights back to confirm them. "Every role" raises roles to at
+least the level you ask for and never lowers one, so administrators keep their rights, and guest and
+portal roles (Anonymous among them) change only when you name them. Ask for a dry run first to see
+which roles would change. Checked on one 24R2 site; where that screen differs, or on a site that
+serves no DAC-based OData, it says so and changes nothing.
+
+**Shorter answers from Modern UI screens.** The toolbar details a screen sends back are cut to the
+names of the buttons you can use, so the results of screen actions are less than half the size.
+
 ### Both Acumatica plugins at 0.82.0 - 8 Dec 2026
 
 **Publishing to the UI on the classic UI can set Access Rights, on every screen that has it.**

@@ -4,7 +4,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.82.0/grp_mcp_plugin-0.82.0-py3-none-any.whl",
+        "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.0/grp_mcp_plugin-0.83.0-py3-none-any.whl",
         "python",
         "-m",
         "grp_mcp.cli"
