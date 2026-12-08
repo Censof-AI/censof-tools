@@ -179,7 +179,7 @@ Confirm:
 claude plugin list
 ```
 
-**Expect:** `grp-mcp@censof-tools` with a version like `0.81.10`.
+**Expect:** `grp-mcp@censof-tools` with a version like `0.82.0`.
 
 > **Also available:** `censof-mcp` in the same marketplace searches the GRP
 > knowledge base — closed RFS tickets, Acumatica documentation and the GRP
@@ -321,7 +321,7 @@ Then ask Claude:
 
 ```json
 {
-  "grp_mcp_version": "0.81.10",
+  "grp_mcp_version": "0.82.0",
   "instance": "staging",
   "tenant": "MyCompany 270326",
   "base_url": "https://acumatica.example.com/MyCompany",

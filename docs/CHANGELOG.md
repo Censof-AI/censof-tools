@@ -176,6 +176,40 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.82.0 - 8 Dec 2026
+
+**Publishing to the UI on the classic UI can set Access Rights, on every screen that has it.**
+The Publish to the UI panel is the same on seven screens (generic inquiries, dashboards, ARM report
+definitions, import and export scenarios, pivot tables, OAuth resources). Its Access Rights choice
+can now be set: name it as "Granted", "Revoked" or "Copy", or by its code. The checks 0.81.9 made
+for generic inquiries (the workspace exists, the result is in the site map) now run on all seven,
+and when you set Access Rights the result shows the rights the publish wrote.
+
+**A report of what went wrong, to send to support.** Ask Claude to "write a report I can send to
+the developer". `support_report` lists the server's recent failed calls in a file: which tool,
+when, which part of Acumatica, and the error. Record values, your site's name and address, user
+names and passwords are left out or replaced. Read it before you send it: a value an error prints
+without quotes is not masked.
+
+**Older or locked-down sites get the classic route instead of a dead end.**
+
+- On a site that does not serve the Modern UI's screen description (some 24.200 builds), the tools
+  say so once per screen and name the classic tool for the job. Before, they failed with "HTTP
+  404". The dialog tool hands back the equivalent classic call.
+- On a site that serves no DAC-based OData, a write or a delete is proven through the classic
+  screen API, filtered on the record's key, instead of ending "unverified". The slow OData
+  diagnosis after each failed read is skipped once the site is known.
+
+**find_tool understands more everyday wording.** Every tool now has a list of the phrases people
+use for it, and "put the generic inquiry in the menu", "deploy the CP" or "is the publish done?"
+now find the right tool first.
+
+**Results repeat less.** The "use guide first" note is given once per session, as it says. The
+knowledge-base evidence repeated within a few minutes is sent short from the first repeat.
+Opening a panel without answering it is no longer flagged as an unproven write.
+
+Nothing a write is allowed to do has changed.
+
 ### Both Acumatica plugins at 0.81.10 - 7 Dec 2026
 
 **grp-mcp starts on a PC where Smart App Control blocks it.** On Windows, Claude
