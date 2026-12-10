@@ -176,6 +176,18 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.83.2 - 10 Dec 2026
+
+**The server keeps working when uv's cache is cleaned.** The plugins run from an environment
+that uv keeps in its cache. Cleaning that cache (`uv cache clean` or `uv cache prune`) while
+Claude was open deleted part of it, and every Acumatica tool then failed with `No module named
+'certifi'`. A server that is already running now keeps working through this, and if a package is
+still missing the tool says so and what to do: close every Claude window and start Claude again.
+Clean uv's cache only while Claude is closed; TROUBLESHOOTING.md has the details.
+
+**Adding credit terms finds the right tool.** Asking to add new credit terms, or payment terms
+such as Net 30, now leads to the screen route instead of to adding a connection profile.
+
 ### Both Acumatica plugins at 0.83.1 - 8 Dec 2026
 
 **Writes are proven on more screens of sites without DAC-based OData.** On such a site a write is

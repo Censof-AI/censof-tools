@@ -88,10 +88,10 @@ update to rc40 or later, run the plugin's own command by hand to see the real
 error, which Claude does not show you:
 
 ```powershell
-uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.1/grp_mcp_plugin-0.83.1-py3-none-any.whl" python -m grp_mcp.cli
+uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.2/grp_mcp_plugin-0.83.2-py3-none-any.whl" python -m grp_mcp.cli
 ```
 
-That is 0.83.1's line. For another version, copy the `grp-mcp-plugin @ ...` line
+That is 0.83.2's line. For another version, copy the `grp-mcp-plugin @ ...` line
 out of the plugin's `.mcp.json`. The first start after an update downloads that
 file from GitHub and the libraries the server uses from PyPI, so both have to be
 reachable from your PC. *A restart does not always retry*, further down, applies
@@ -128,7 +128,8 @@ uvx --refresh --from grp-mcp-plugin==<the version your plugin pins> grp-mcp
 
 It will print `Installed 37 packages` and then sit waiting for input — that is a
 working server. Press Ctrl+C; the cache is now correct and normal launches work.
-`uv cache clean grp-mcp-plugin` does the same job.
+`uv cache clean grp-mcp-plugin`, run with Claude closed, does the same job (see
+*Every tool fails with `No module named ...`* below for why Claude must be closed).
 
 **A restart does not always retry.** Once a server has failed to launch, Claude
 remembers that for about 15 minutes and skips it — so you can fix the real
@@ -151,6 +152,29 @@ suggested. This is `uv`'s cache on *your machine*, not a delay at PyPI: measured
 minutes before `uvx` still refused to see it, and `--refresh` fixed it instantly.
 Anyone who has used `uvx` recently is the most likely to hit this, because their
 cache is the freshest.
+
+### Every tool fails with `No module named ...` (`certifi`, `anyio`, ...)
+
+The plugin runs from a Python environment that `uvx` keeps inside uv's cache
+(`%LOCALAPPDATA%\uv\cache` on Windows, `~/.cache/uv` on macOS and Linux). Running
+`uv cache clean` or `uv cache prune` while Claude is open deletes that environment
+part-way: Windows keeps the files the running server holds and the rest go. Seen on
+10 Dec 2026, when a disk clean-up in another Claude session removed `certifi`, and
+every Acumatica tool then failed with `No module named 'certifi'` while `find_tool`
+still worked. From 0.83.2 a server that is already running keeps working through
+this, and a tool that still meets a missing package says so, with this fix.
+
+1. Quit Claude completely: every window.
+2. Start Claude again. The plugin builds a fresh environment, about 6 seconds.
+
+If the tools are still missing, quit Claude again and run this before reopening it:
+
+```powershell
+uv cache clean
+```
+
+**Clean uv's cache only while Claude is closed.** A disk clean-up routine that runs
+`uv cache clean` or `uv cache prune` should check that no Claude window is open first.
 
 ### The connection closes and Windows has blocked `python.exe`: Smart App Control
 
@@ -185,12 +209,12 @@ The fix, which worked on 30 Oct 2026 with 0.81.0:
    ```
 3. Open a **new** PowerShell window and rebuild the server on the signed Python:
    ```powershell
-   $w = 'grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.1/grp_mcp_plugin-0.83.1-py3-none-any.whl'
+   $w = 'grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.2/grp_mcp_plugin-0.83.2-py3-none-any.whl'
    ```
    ```powershell
    uvx --reinstall --from $w python -c "import grp_mcp.server, grp_mcp; print('ok', grp_mcp.__version__)"
    ```
-   **Expect:** `ok 0.83.1`. For another version, copy the `grp-mcp-plugin @ ...`
+   **Expect:** `ok 0.83.2`. For another version, copy the `grp-mcp-plugin @ ...`
    text from the plugin's `.mcp.json`. If you pass these lines on through Teams or
    another chat app, check that the quote after `.whl` survived: chat apps turn
    it into `%22`, and PowerShell then waits at `>>` for a quote that never comes.
