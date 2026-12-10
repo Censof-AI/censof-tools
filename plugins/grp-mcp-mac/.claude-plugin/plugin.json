@@ -1,7 +1,7 @@
 {
   "name": "grp-mcp-mac",
-  "description": "Superseded by the grp-mcp plugin, which is cross-platform as of 0.81.0-rc15 and identical to this one; this stays published so existing macOS and Linux installs keep updating. It existed because grp-mcp used to bundle a Windows .exe that a Mac could not execute; both now run the same code through uvx, so the split has no purpose left. Install ONE of the two, never both - they register the same server name. Needs uv: 'brew install uv'. Run the grp-mcp-setup command in this plugin's README once to create your connections file; the server then finds it with no environment variable set. LATEST (0.83.3): identical to grp-mcp. On Python 3.10 each tool result now reaches Claude once instead of twice. Full history in docs/CHANGELOG.md.",
-  "version": "0.83.3",
+  "description": "Superseded by the grp-mcp plugin, which is cross-platform as of 0.81.0-rc15 and identical to this one; this stays published so existing macOS and Linux installs keep updating. It existed because grp-mcp used to bundle a Windows .exe that a Mac could not execute; both now run the same code through uvx, so the split has no purpose left. Install ONE of the two, never both - they register the same server name. Needs uv: 'brew install uv'. Run the grp-mcp-setup command in this plugin's README once to create your connections file; the server then finds it with no environment variable set. LATEST (0.83.4): identical to grp-mcp. whoami no longer reports a slow site as a tenant error. Full history in docs/CHANGELOG.md.",
+  "version": "0.83.4",
   "author": {
     "name": "Censof OPEX",
     "email": "arvindh@censof.com"

@@ -176,6 +176,15 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.83.4 - 10 Dec 2026
+
+**`whoami` no longer reports a slow site as a tenant error.** The first time the plugin reads a
+site's data after the site restarts or sits idle, the site can take well over 10 seconds to
+answer. `whoami`'s tenant check gave up at 10 seconds and reported an error, although the tenant
+was fine. It now waits 30 seconds, and if the site is slower still it says the tenant is not
+checked yet and to run `whoami` again in a minute. Nothing to do: update the plugin and restart
+Claude.
+
 ### Both Acumatica plugins at 0.83.3 - 10 Dec 2026
 
 **Each tool result reaches Claude once on Python 3.10.** On a PC where uv runs the plugin with
