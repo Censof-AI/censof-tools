@@ -167,10 +167,10 @@ Run the plugin's own command by hand. The reason only appears in what it prints,
 which Claude does not show you:
 
 ```powershell
-uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.2/grp_mcp_plugin-0.83.2-py3-none-any.whl" python -m grp_mcp.cli
+uvx --from "grp-mcp-plugin @ https://github.com/Censof-AI/censof-tools/releases/download/grp-mcp-v0.83.3/grp_mcp_plugin-0.83.3-py3-none-any.whl" python -m grp_mcp.cli
 ```
 
-That is the line for 0.83.2. For any other version, copy the
+That is the line for 0.83.3. For any other version, copy the
 `grp-mcp-plugin @ ...` line out of the plugin's `.mcp.json`.
 
 A working server prints no error and waits for input: press Ctrl+C and restart

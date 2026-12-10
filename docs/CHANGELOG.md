@@ -176,6 +176,13 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.83.3 - 10 Dec 2026
+
+**Each tool result reaches Claude once on Python 3.10.** On a PC where uv runs the plugin with
+Python 3.10, the server sent nearly every tool result twice, once as text and again as structured
+content, so each reply cost about twice what it should. Python 3.11 and later were not affected.
+Nothing to do: update the plugin and restart Claude.
+
 ### Both Acumatica plugins at 0.83.2 - 10 Dec 2026
 
 **The server keeps working when uv's cache is cleaned.** The plugins run from an environment
