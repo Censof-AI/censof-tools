@@ -176,6 +176,13 @@ skill.
 
 ## grp-mcp
 
+### Both Acumatica plugins at 0.83.5 - 16 Dec 2026
+
+**Notes only: nothing behaves differently.** Two notes in the knowledge file the server quotes now
+carry dated corrections, and `screen_capabilities` now says to select a tree node with
+`ui_screen_action`, instead of naming a step no one could call. Updating is optional and does no
+harm.
+
 ### Both Acumatica plugins at 0.83.4 - 10 Dec 2026
 
 **`whoami` no longer reports a slow site as a tenant error.** The first time the plugin reads a
